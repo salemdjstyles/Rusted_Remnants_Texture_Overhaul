@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <AssemblyName>RustWalkerMailPerks</AssemblyName>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  
+  <PropertyGroup>
+    <VS_REF_DIR Condition="'$(VINTAGE_STORY)' != ''">$(VINTAGE_STORY)</VS_REF_DIR>
+    <VS_REF_DIR Condition="'$(VINTAGE_STORY)' == ''">$(MSBuildThisFileDirectory)..\..\lib</VS_REF_DIR>
+  </PropertyGroup>
+
+  <Target Name="CheckVsRefs" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(VS_REF_DIR)\VintagestoryAPI.dll')" Text="Missing VintagestoryAPI.dll. Set VINTAGE_STORY to your VS install folder OR place the dlls into lib\\." />
+    <Error Condition="!Exists('$(VS_REF_DIR)\VintagestoryLib.dll')" Text="Missing VintagestoryLib.dll. Set VINTAGE_STORY to your VS install folder OR place the dlls into lib\\." />
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(VS_REF_DIR)\VintagestoryAPI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VintagestoryLib">
+      <HintPath>$(VS_REF_DIR)\VintagestoryLib.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
